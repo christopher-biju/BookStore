@@ -38,8 +38,8 @@ function Home() {
                 </div>
             </section>
             {/* authors */}
-            <section className='md:grid grid-cols-2 items-center gap-10 p-5 md:px-40'>
-                <div className='text-center'>
+            <section className='md:grid grid-cols-2 items-center gap-10  md:px-40'>
+                <div className='text-center p-5'>
                     <h2 className='font-bold text-2xl'>FEATURED AUTHORS</h2>
                     <h3 className='font-semibold text-l'>Captivates With Every Words</h3>
                     <p className='text-justify my-5'>Welcome to the Author Spotlight section of our bookstore website! This feature is designed to celebrate writers, showcase their creative journeys, and help readers discover the minds behind their favorite books.</p>
