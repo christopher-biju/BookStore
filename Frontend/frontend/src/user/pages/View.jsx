@@ -1,10 +1,11 @@
-import React from 'react'
+import React, { useState } from 'react'
 import Header from '../components/Header'
 import Footer from '../../components/Footer'
-import { FaBackward, FaEye } from 'react-icons/fa'
+import { FaBackward, FaCamera, FaEye } from 'react-icons/fa'
 import { Link } from 'react-router-dom'
 
 function View() {
+    const [modal, setModal] = useState(false)
     return (
         <>
             <Header />
@@ -42,15 +43,21 @@ function View() {
                     </div>
                 </div>
                 {/* modal */}
-                <div className='relative z-10 overflow-y-auto'>
-                    <div className='bg-gray-500/75 fixed inset-0'>
-                        <div className='flex justify-center items-center min-h-screen'>
-                            <div className='bg-white rounded-2xl w-100 md:w-250'>
-                                {/* modal */}
-                                <div className='bg-black text-white p-3'>
-                                    <h2>Book Image</h2>
+                <div className='relative z-10 overflow-y-auto '>
+                    <div className='bg-gray-500/75 fixed inset-0'></div>
+                    <div className='flex justify-center items-center min-h-screen'>
+                        <div className='bg-white rounded-2xl w-100 md:w-250 '>
+                            {/* Modal title */}
+                            <div className='bg-black text-white p-3'>
+                                <h2>Book Images</h2>
+                            </div>
+                            {/* Modal body */}
+                            <div className='relative p-5'>
+                                <p className='flex items-center text-blue-500'> <FaCamera className='me-3' /> Camera clicks of the books</p>
+                                <div className='flex flex-wrap my-5'>
+                                    {/* Duplicate image */}
+                                    <img className='md:w-75 w-25 md:me-2 mb:3 md:mt-0' src="https://m.media-amazon.com/images/I/81q77Q39nEL._SL1500_.jpg" alt="viewbook" />
                                 </div>
-                                {/* modal body */}
                             </div>
                         </div>
                     </div>
