@@ -53,13 +53,11 @@ function View() {
                                     <div className='bg-black text-white p-3'>
                                         <h2>Book Images</h2>
                                     </div>
-
                                     {/* Modal body */}
                                     <div className='relative p-5'>
                                         <p className='flex items-center text-blue-500'>
                                             <FaCamera className='me-3' /> Camera clicks of the books
                                         </p>
-
                                         <div className='flex flex-wrap my-5'>
                                             {/* Duplicate image */}
                                             <img
