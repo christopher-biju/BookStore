@@ -1,3 +1,5 @@
+const users = require('../models/userModel')
+const bcrypt = require('bcrypt')
 
 //register
 exports.registerContoller = async (req, res) => {
@@ -5,9 +7,16 @@ exports.registerContoller = async (req, res) => {
     console.log(req.body);
     const { username, email, password, role } = req.body
     // check the email in db
-
-    // if present send res as already exist plz login
-    
-    // if not add all details to db and send res as registered successfully 
-    res.status(201).json("register request recevied")
+    const exisitingUser = await users.findOne({ email })
+    if (exisitingUser) {
+        // if present send res as already exist plz login
+        res.status(409).json("user Already Exists... please login")
+    }else {
+        // if not add all details to db and send res as registered successfully 
+        let encryptedPassword = await bcrypt.hash(password,10)
+        const newUser = await users.create({
+            username,email,password:encryptedPassword
+        })
+        res.status(201).json(newUser)
+    }
 }

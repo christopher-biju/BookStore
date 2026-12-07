@@ -3,6 +3,7 @@ require('dotenv').config() //load .env contents in to process.env by default
 const express = require('express')
 const cors = require('cors')
 const routes = require('./routes/allRoutes')
+require('./config/db')
 
 //cerate server using express
 const server = express()
