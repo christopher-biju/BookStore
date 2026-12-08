@@ -27,9 +27,9 @@ axiosInstance.interceptors.response.use(
         } else if (error.request) {
             console.log("no response from server");
         } else {
-            console.log("error", error.message);
+            console.log("error", error.response);
         }
-        return Promise.reject(error)
+        return Promise.reject(error.response.data)
     }
 )
 

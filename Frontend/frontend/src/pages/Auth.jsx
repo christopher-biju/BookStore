@@ -1,9 +1,34 @@
+import { useFormik } from 'formik'
 import React, { useState } from 'react'
 import { FaEye, FaEyeSlash, FaUser } from 'react-icons/fa'
 import { Link } from 'react-router-dom'
+import * as Yup from 'yup'
+import { registerAPI } from '../services/allApi'
 
 function Auth({ insideRegister }) {
     const [togglePassword, setTogglePassword] = useState(false)
+    const formik = useFormik({
+        initialValues: {
+            username: "",
+            email: "",
+            password: ""
+        },
+        validationSchema: Yup.object({
+            username: Yup.string().min(3, "Must have atleast 3 character").required("required"),
+            email: Yup.string().email("Invalid Email").required("required"),
+            password: Yup.string().required("required")
+        }),
+        onSubmit: (values) => {
+            console.log(values);
+            insideRegister &&
+            handleRegister(values)
+        }
+    })
+    const handleRegister = async (userData) => {
+        const result = await registerAPI(userData)
+        console.log(result);
+    }
+
     return (
         <div className='text-white w-full  min-h-screen flex justify-center items-center bg-[url(landing.png)] bg-cover'>
             <div className='p-10'>
@@ -13,17 +38,25 @@ function Auth({ insideRegister }) {
                         <FaUser className='text-3xl' />
                     </div>
                     <h1 className='text-2xl font-semibold'>{insideRegister ? "Register" : "Login"}</h1>
-                    <form className='w-full my-5'>
+                    <form onSubmit={formik.handleSubmit} className='w-full my-5'>
                         {/* user name */}
                         {
                             insideRegister &&
-                            <input type="text" placeholder='Username' className='bg-white text-black p-2 mb-5 w-full rounded' />
+                            <>
+                                <div className='text-red-400 text-xs mb-2'> {formik.errors.username} </div>
+                                <input name='username' value={formik.values.username} onChange={formik.handleChange} type="text" placeholder='Username' className='bg-white text-black p-2 mb-5 w-full rounded' />
+                            </>
                         }
                         {/* email */}
-                        <input type="email" placeholder='E Mail' className='bg-white text-black p-2 mb-5 w-full rounded' />
+                        <>
+                            <div className='text-red-400 text-xs mb-2'> {formik.errors.email} </div>
+                            <input name='email' value={formik.values.email} onChange={formik.handleChange} type="email" placeholder='E Mail' className='bg-white text-black p-2 mb-5 w-full rounded' />
+                        </>
+
                         {/* password */}
+                        <div className='text-red-400 text-xs mb-2'> {formik.errors.password} </div>
                         <div className='flex items-cemter'>
-                            <input type={togglePassword ? "text" : "password"} placeholder='password' className='bg-white text-black p-2 mb-5 w-full rounded' />
+                            <input name='password' value={formik.values.password} onChange={formik.handleChange} type={togglePassword ? "text" : "password"} placeholder='password' className='bg-white text-black p-2 mb-5 w-full rounded' />
                             {
                                 togglePassword ?
                                     <FaEyeSlash onClick={() => setTogglePassword(!togglePassword)} className='text-black cursor-pointer' style={{ marginLeft: '-30px', marginTop: '13px' }} />
@@ -43,7 +76,7 @@ function Auth({ insideRegister }) {
                         <div className='text-center my-5'>
                             {
                                 insideRegister ?
-                                    <button className='text-xl bg-green-800 w-full p-2 hover:bg-green-700 transition-colors'>Register</button>
+                                    <button type='submit' className='text-xl bg-green-800 w-full p-2 hover:bg-green-700 transition-colors'>Register</button>
                                     :
                                     <button className='text-xl bg-green-800 w-full p-2 hover:bg-green-700 transition-colors'>Login</button>
                             }
