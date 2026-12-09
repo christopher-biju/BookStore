@@ -1,11 +1,13 @@
 import { useFormik } from 'formik'
 import React, { useState } from 'react'
 import { FaEye, FaEyeSlash, FaUser } from 'react-icons/fa'
-import { Link } from 'react-router-dom'
+import { Link, useNavigate } from 'react-router-dom'
 import * as Yup from 'yup'
 import { registerAPI } from '../services/allApi'
+import { ToastContainer, toast } from 'react-toastify';
 
 function Auth({ insideRegister }) {
+    const navigate = useNavigate()
     const [togglePassword, setTogglePassword] = useState(false)
     const formik = useFormik({
         initialValues: {
@@ -20,13 +22,23 @@ function Auth({ insideRegister }) {
         }),
         onSubmit: (values) => {
             console.log(values);
-            insideRegister &&
-            handleRegister(values)
+            if (insideRegister) {
+                handleRegister(values)
+            } else {
+                console.log("login api call");
+            }
+            formik.resetForm()
         }
     })
     const handleRegister = async (userData) => {
         const result = await registerAPI(userData)
         console.log(result);
+        if (result.status == 201) {
+            toast.success("Registed Successfull..Please Login")
+        } else {
+            toast.error(result.response)
+        }
+        navigate('/login')
     }
 
     return (
@@ -52,7 +64,6 @@ function Auth({ insideRegister }) {
                             <div className='text-red-400 text-xs mb-2'> {formik.errors.email} </div>
                             <input name='email' value={formik.values.email} onChange={formik.handleChange} type="email" placeholder='E Mail' className='bg-white text-black p-2 mb-5 w-full rounded' />
                         </>
-
                         {/* password */}
                         <div className='text-red-400 text-xs mb-2'> {formik.errors.password} </div>
                         <div className='flex items-cemter'>
@@ -103,6 +114,7 @@ function Auth({ insideRegister }) {
                     </form>
                 </div>
             </div>
+            <ToastContainer position="top-center" autoClose={3000} theme="colored" hideProgressBar/>
         </div>
     )
 }

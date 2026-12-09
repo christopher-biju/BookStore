@@ -21,15 +21,14 @@ axiosInstance.interceptors.response.use(
                 console.log("resource not found");
             } else if (status == 500) {
                 console.log("server error");
+            }else if (error.request) {
+                return error.request
             } else {
-                console.log("HTTP error", status);
+                console.log("error", error.message);
             }
-        } else if (error.request) {
-            console.log("no response from server");
-        } else {
-            console.log("error", error.response);
         }
-        return Promise.reject(error.response.data)
+        return Promise.reject(error)
+
     }
 )
 
