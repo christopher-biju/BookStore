@@ -1,6 +1,6 @@
 const users = require('../models/userModel')
 const bcrypt = require('bcrypt')
-
+const jwt = require('jsonwebtoken')
 //register
 exports.registerContoller = async (req, res) => {
     console.log("inside register control");
@@ -31,7 +31,10 @@ exports.loginContoller = async (req, res) => {
         // if present
         const isPasswordMatch = await bcrypt.compare(password,exisitingUser.password)  
         if(isPasswordMatch){
-
+            const token = jwt.sign({userMail:email,role:exisitingUser.role},process.env.JWTSECRET)
+            res.status(200).json({
+                user:exisitingUser,token
+            })
         }else{
             res.status(409).json("Invalid Email / password")
         }
