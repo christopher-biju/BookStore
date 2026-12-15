@@ -29,18 +29,38 @@ exports.loginContoller = async (req, res) => {
     const exisitingUser = await users.findOne({ email })
     if (exisitingUser) {
         // if present
-        const isPasswordMatch = await bcrypt.compare(password,exisitingUser.password)  
-        if(isPasswordMatch){
-            const token = jwt.sign({userMail:email,role:exisitingUser.role},process.env.JWTSECRET)
+        const isPasswordMatch = await bcrypt.compare(password, exisitingUser.password)
+        if (isPasswordMatch) {
+            const token = jwt.sign({ userMail: email, role: exisitingUser.role }, process.env.JWTSECRET)
             res.status(200).json({
-                user:exisitingUser,token
+                user: exisitingUser, token
             })
-        }else{
+        } else {
             res.status(409).json("Invalid Email / password")
         }
-        
+
     } else {
         // if not present
-        res.status(409).json("Invalid Email...")       
+        res.status(409).json("Invalid Email...")
+    }
+}
+
+// google login
+
+exports.googleLoginController = async (req, res) => {
+    console.log("Inside google login");
+    const { email, username, password, picture } = req.body
+    const exisitingUser = await users.findOne({ email })
+    if (exisitingUser) {
+        // if present
+        const token = jwt.sign({ userMail: exisitingUser.email, role: exisitingUser.role }, process.env.JWTSECRET)
+        res.status(200).json({ user: exisitingUser, token })
+    } else {
+        let encryptedPassword = await bcrypt.hash(password, 10)
+        const newUser  =await users.create({
+            username,email,password:encryptedPassword,picture
+        })
+        const token = jwt.sign({userMail:newUser.email,role:newUser.role},process.env.JWTSECRET)
+        res.status(200).json({user:newUser,token})
     }
 }
