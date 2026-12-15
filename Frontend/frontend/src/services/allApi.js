@@ -10,3 +10,8 @@ export const loginAPI = async (userData) => {
     return await apiService("POST", "/login", userData)
 }
 
+// google login api : 
+export const googleLoginAPI = async (userData) => {
+    return await apiService("POST", "/google-login", userData)
+}
+

@@ -3,9 +3,10 @@ import React, { useState } from 'react'
 import { FaEye, FaEyeSlash, FaUser } from 'react-icons/fa'
 import { Link, useNavigate } from 'react-router-dom'
 import * as Yup from 'yup'
-import { loginAPI, registerAPI } from '../services/allApi'
+import { googleLoginAPI, loginAPI, registerAPI } from '../services/allApi'
 import { ToastContainer, toast } from 'react-toastify';
 import { GoogleLogin } from '@react-oauth/google';
+import { jwtDecode } from "jwt-decode";
 
 function Auth({ insideRegister }) {
     const navigate = useNavigate()
@@ -32,6 +33,7 @@ function Auth({ insideRegister }) {
             formik.resetForm()
         }
     })
+
     const handleRegister = async (userData) => {
         const result = await registerAPI(userData)
         console.log(result);
@@ -59,6 +61,19 @@ function Auth({ insideRegister }) {
             }, 2500)
         } else {
             toast.error(result.response)
+        }
+    }
+
+    const handleGoogleLogin = async (credentialResponse) => {
+        console.log(credentialResponse);
+        const {email,name,picture} = jwtDecode(credentialResponse.credential)
+        console.log(email,name,picture);
+        // api call
+        const result = await googleLoginAPI({username:name,email,picture,password:"Googlelogin@123"})
+        if(result==200){
+            toast.success("logged in successfully")
+            sessionStorage.setItem("token",result.data.token)
+            sessionStorage.setItem("user",JSON.stringify(result.data.user))
         }
     }
 
@@ -121,6 +136,7 @@ function Auth({ insideRegister }) {
                                 <div className='flex justify-center items-center w-full mt-2'>
                                     <GoogleLogin
                                         onSuccess={credentialResponse => {
+                                            handleGoogleLogin(credentialResponse)
                                             console.log(credentialResponse);
                                         }}
                                         onError={() => {
