@@ -33,7 +33,6 @@ function Auth({ insideRegister }) {
             formik.resetForm()
         }
     })
-
     const handleRegister = async (userData) => {
         const result = await registerAPI(userData)
         console.log(result);
@@ -44,14 +43,13 @@ function Auth({ insideRegister }) {
         }
         navigate('/login')
     }
-
     const handleLogin = async (userData) => {
         const result = await loginAPI(userData)
         console.log(result);
         if (result.status == 200) {
             toast.success("logged in, Successfully")
             sessionStorage.setItem("token", result.data.token)
-            sessionStorage.setItem("token", JSON.stringify(result.data.user))
+            sessionStorage.setItem("user", JSON.stringify(result.data.user))
             setTimeout(() => {
                 if (result.data.user.role == 'admin') {
                     navigate('/admin')
@@ -63,7 +61,6 @@ function Auth({ insideRegister }) {
             toast.error(result.response)
         }
     }
-
     const handleGoogleLogin = async (credentialResponse) => {
         console.log(credentialResponse);
         const { email, name, picture } = jwtDecode(credentialResponse.credential)
@@ -83,7 +80,6 @@ function Auth({ insideRegister }) {
             }, 2500);
         }
     }
-
     return (
         <div className='text-white w-full  min-h-screen flex justify-center items-center bg-[url(landing.png)] bg-cover'>
             <div className='p-10'>

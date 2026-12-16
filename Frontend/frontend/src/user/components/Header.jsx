@@ -1,20 +1,25 @@
 import React, { useEffect, useState } from 'react'
-import { FaBars, FaFacebookSquare, FaInstagram, FaTwitter, FaUser } from 'react-icons/fa'
-import { FaX } from 'react-icons/fa6'
+import { FaBars, FaFacebookSquare, FaInstagram, FaPowerOff, FaTwitter, FaUser } from 'react-icons/fa'
+import { FaGear, FaX } from 'react-icons/fa6'
 import { Link } from 'react-router-dom'
 
 function Header() {
     const [toggle, setToggle] = useState(false)
+    const [profile, SetProfile] = useState(false)
+    const [userId, SetUserId] = useState(false)
     const [dp, setDp] = useState("")
     const [token, setToken] = useState("")
     useEffect(() => {
-        if (sessionStorage.getItem("token") && sessionStorage.getItem("user")){
+        if (sessionStorage.getItem("token") && sessionStorage.getItem("user")) {
             const userToken = sessionStorage.getItem("token")
             const user = JSON.parse(sessionStorage.getItem("user"))
             setDp(user.picture)
             setToken(userToken)
+            SetUserId(user._id)
         }
     }, [token])
+    console.log(token);
+
     return (
         <>
             <div className='bg-neutral-500 grid grid-cols-3 p-3'>
@@ -32,7 +37,27 @@ function Header() {
                     <FaInstagram className='text-xl' />
                     <FaTwitter className='text-xl' />
                     <FaFacebookSquare className='text-xl' />
-                    <Link to={'/login'} className=' text-l flex justify-center items-center ms-4 gap-2 border border-1 border-white rounded  px-3 py-2 hover:bg-neutral-600 hover:text-white' ><FaUser />Login</Link>
+                    {
+                        !token ?
+                            <Link to={'/login'} className=' text-l flex justify-center items-center ms-4 gap-2 border border-1 border-white rounded  px-3 py-2 hover:bg-neutral-600 hover:text-white' ><FaUser />Login</Link>
+                            :
+                            <div>
+                                {/* profile icon */}
+                                <button onClick={() => SetProfile(!profile)} className='shadow rounded hove:bg-black ms-1 p-1'>
+                                    <img width={'40px'} height={'40px'} style={{ borderRadius: '50%' }} src={dp == "" ? "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcSU5Q5XmJV9cSFfVL01Fm3HLbpNMnzlsU8xKN7RdiYShUlso0stpFxxOhY-&s=10" : dp} alt="no img" />
+                                </button>
+                                {/* dropdown */}
+                                {
+                                    profile &&
+                                    <div className='bg-olive-50 absolute right-0 z-10 w-40 p-2 shadow rounded mt-2 ring-1'>
+                                        {/* profile */}
+                                        <Link to={`/Profile/${userId}`} className='text-black flex items-center text-lg px-2 py-2 hover:text-yellow-700 transition-colors'><FaGear className='me-1' /> Profile</Link>
+                                        {/* logout */}
+                                        <button className='text-black flex items-center text-lg px-2 py-2 hover:text-yellow-700 transition-colors'><FaPowerOff className='me-1' /> logout</button>
+                                    </div>
+                                }
+                            </div>
+                    }
                 </div>
             </div>
             {/* nav */}
@@ -40,7 +65,27 @@ function Header() {
                 {/* menu  */}
                 <div className='flex justify-between items-center  md:hidden'>
                     <button onClick={() => setToggle(!toggle)}>{toggle ? <FaX className='text-xl' /> : <FaBars className='text-2xl' />}</button>
-                    <Link to={'/login'} className='flex justify-center items-center ms-4 gap-2 border border-2 rounded  px-3 py-2 hover:bg-stone-200 border border-neutral-400' ><FaUser />Login</Link>
+                    {
+                        !token ?
+                            <Link to={'/login'} className=' text-l flex justify-center items-center ms-4 gap-2 border border-1 border-white rounded  px-3 py-2 hover:bg-neutral-600 hover:text-white' ><FaUser />Login</Link>
+                            :
+                            <div>
+                                {/* profile icon */}
+                                <button onClick={() => SetProfile(!profile)} className='shadow rounded hove:bg-black ms-1 p-1'>
+                                    <img width={'40px'} height={'40px'} style={{ borderRadius: '50%' }} src={dp == "" ? "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcSU5Q5XmJV9cSFfVL01Fm3HLbpNMnzlsU8xKN7RdiYShUlso0stpFxxOhY-&s=10" : dp} alt="no img" />
+                                </button>
+                                {/* dropdown */}
+                                {
+                                    profile &&
+                                    <div className='bg-olive-50 absolute right-0 z-10 w-40 p-2 shadow rounded mt-2 ring-1'>
+                                        {/* profile */}
+                                        <Link to={`/Profile/${userId}`} className='text-black flex items-center text-lg px-2 py-2 hover:text-yellow-700 transition-colors'><FaGear className='me-1' /> Profile</Link>
+                                        {/* logout */}
+                                        <button className='text-black flex items-center text-lg px-2 py-2 hover:text-yellow-700 transition-colors'><FaPowerOff className='me-1' /> logout</button>
+                                    </div>
+                                }
+                            </div>
+                    }
                 </div>
                 <ul className={toggle ? 'flex flex-col gap-2' : 'md:flex gap-4 hidden'}>
                     <li><Link to={'/'} className='md:mx-4 hover:text-yellow-400 transition-colors'>HOME</Link></li>
