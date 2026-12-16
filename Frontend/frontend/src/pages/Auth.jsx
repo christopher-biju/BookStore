@@ -66,14 +66,21 @@ function Auth({ insideRegister }) {
 
     const handleGoogleLogin = async (credentialResponse) => {
         console.log(credentialResponse);
-        const {email,name,picture} = jwtDecode(credentialResponse.credential)
-        console.log(email,name,picture);
+        const { email, name, picture } = jwtDecode(credentialResponse.credential)
+        console.log(email, name, picture);
         // api call
-        const result = await googleLoginAPI({username:name,email,picture,password:"Googlelogin@123"})
-        if(result==200){
+        const result = await googleLoginAPI({ username: name, email, picture, password: "Googlelogin@123" })
+        if (result.status == 200) {
             toast.success("logged in successfully")
-            sessionStorage.setItem("token",result.data.token)
-            sessionStorage.setItem("user",JSON.stringify(result.data.user))
+            sessionStorage.setItem("token", result.data.token)
+            sessionStorage.setItem("user", JSON.stringify(result.data.user))
+            setTimeout(() => {
+                if (result.data.user.role == 'admin') {
+                    navigate('/admin')
+                } else {
+                    navigate('/')
+                }
+            }, 2500);
         }
     }
 
