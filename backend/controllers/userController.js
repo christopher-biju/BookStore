@@ -57,10 +57,18 @@ exports.googleLoginController = async (req, res) => {
         res.status(200).json({ user: exisitingUser, token })
     } else {
         let encryptedPassword = await bcrypt.hash(password, 10)
-        const newUser  =await users.create({
-            username,email,password:encryptedPassword,picture
+        const newUser = await users.create({
+            username, email, password: encryptedPassword, picture
         })
-        const token = jwt.sign({userMail:newUser.email,role:newUser.role},process.env.JWTSECRET)
-        res.status(200).json({user:newUser,token})
+        const token = jwt.sign({ userMail: newUser.email, role: newUser.role }, process.env.JWTSECRET)
+        res.status(200).json({ user: newUser, token })
     }
+}
+
+// edit
+
+exports.userEditController = async (req, res) => {
+    console.log("Inside user Edit");
+    console.log(req.body);
+    res.status(200).json("user edit request received")       
 }
