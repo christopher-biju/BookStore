@@ -15,3 +15,8 @@ export const googleLoginAPI = async (userData) => {
     return await apiService("POST", "/google-login", userData)
 }
 
+// google login api : 
+// export const userEditAPI = async (userData) => {
+//     return await apiService("PUT", "/user/id", userData)
+// }
+
