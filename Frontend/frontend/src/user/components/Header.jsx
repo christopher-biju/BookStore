@@ -2,6 +2,7 @@ import React, { useEffect, useState } from 'react'
 import { FaBars, FaFacebookSquare, FaInstagram, FaPowerOff, FaTwitter, FaUser } from 'react-icons/fa'
 import { FaGear, FaX } from 'react-icons/fa6'
 import { Link } from 'react-router-dom'
+import axiosInstance from '../../API/axiosInstance'
 
 function Header() {
     const [toggle, setToggle] = useState(false)
@@ -14,11 +15,13 @@ function Header() {
             const userToken = sessionStorage.getItem("token")
             const user = JSON.parse(sessionStorage.getItem("user"))
             setDp(user.picture)
+            console.log(dp);
+
             setToken(userToken)
             SetUserId(user._id)
         }
     }, [token])
-    console.log(token);
+    // console.log(token);
 
     return (
         <>
@@ -44,7 +47,7 @@ function Header() {
                             <div>
                                 {/* profile icon */}
                                 <button onClick={() => SetProfile(!profile)} className='shadow rounded hove:bg-black ms-1 p-1'>
-                                    <img width={'40px'} height={'40px'} style={{ borderRadius: '50%' }} src={dp == "" ? "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcSU5Q5XmJV9cSFfVL01Fm3HLbpNMnzlsU8xKN7RdiYShUlso0stpFxxOhY-&s=10" : dp} alt="no img" />
+                                    <img width={'40px'} height={'40px'} style={{ borderRadius: '50%' }} src={dp == "" ? "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcSU5Q5XmJV9cSFfVL01Fm3HLbpNMnzlsU8xKN7RdiYShUlso0stpFxxOhY-&s=10" : dp.startsWith("https://lh3.googleusercontent.com") ? dp : `${axiosInstance.defaults.baseURL}/uploads/${dp}`} alt="no img" />
                                 </button>
                                 {/* dropdown */}
                                 {
