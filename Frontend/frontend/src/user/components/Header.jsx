@@ -8,15 +8,14 @@ function Header() {
     const [toggle, setToggle] = useState(false)
     const [profile, SetProfile] = useState(false)
     const [userId, SetUserId] = useState(false)
-    const [dp, setDp] = useState("")
+    const [dpimg, setDp] = useState("")
     const [token, setToken] = useState("")
     useEffect(() => {
         if (sessionStorage.getItem("token") && sessionStorage.getItem("user")) {
             const userToken = sessionStorage.getItem("token")
             const user = JSON.parse(sessionStorage.getItem("user"))
-            setDp(user.picture)
-            console.log(dp);
-
+            setDp(user?.picture)
+            console.log(dpimg);
             setToken(userToken)
             SetUserId(user._id)
         }
@@ -47,7 +46,7 @@ function Header() {
                             <div>
                                 {/* profile icon */}
                                 <button onClick={() => SetProfile(!profile)} className='shadow rounded hove:bg-black ms-1 p-1'>
-                                    <img width={'40px'} height={'40px'} style={{ borderRadius: '50%' }} src={dp == "" ? "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcSU5Q5XmJV9cSFfVL01Fm3HLbpNMnzlsU8xKN7RdiYShUlso0stpFxxOhY-&s=10" : dp.startsWith("https://lh3.googleusercontent.com") ? dp : `${axiosInstance.defaults.baseURL}/uploads/${dp}`} alt="no img" />
+                                    <img width={'40px'} height={'40px'} style={{ borderRadius: '50%' }} src={dpimg == "" ? "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcSU5Q5XmJV9cSFfVL01Fm3HLbpNMnzlsU8xKN7RdiYShUlso0stpFxxOhY-&s=10" : dpimg.startsWith("https://lh3.googleusercontent.com") ? dpimg : `${axiosInstance.defaults.baseURL}/uploads/${dpimg}`} alt="no img" />
                                 </button>
                                 {/* dropdown */}
                                 {
@@ -75,7 +74,7 @@ function Header() {
                             <div>
                                 {/* profile icon */}
                                 <button onClick={() => SetProfile(!profile)} className='shadow rounded hove:bg-black ms-1 p-1'>
-                                    <img width={'40px'} height={'40px'} style={{ borderRadius: '50%' }} src={dp == "" ? "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcSU5Q5XmJV9cSFfVL01Fm3HLbpNMnzlsU8xKN7RdiYShUlso0stpFxxOhY-&s=10" : dp} alt="no img" />
+                                    <img width={'40px'} height={'40px'} style={{ borderRadius: '50%' }} src={dpimg == "" ? "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcSU5Q5XmJV9cSFfVL01Fm3HLbpNMnzlsU8xKN7RdiYShUlso0stpFxxOhY-&s=10" : dpimg.startsWith("https://lh3.googleusercontent.com") ? dpimg : `${axiosInstance.defaults.baseURL}/uploads/${dpimg}`} alt="no img" />
                                 </button>
                                 {/* dropdown */}
                                 {

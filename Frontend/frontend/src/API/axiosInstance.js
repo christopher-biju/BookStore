@@ -5,6 +5,23 @@ const axiosInstance = axios.create({
     timeout: 5000
 })
 
+// request interceptors : handling token append to header
+axiosInstance.interceptors.request.use(
+    (config) => {
+        const token = sessionStorage.getItem("token")
+        if (token) {
+            config.headers.Authorization = `Bearer ${token}`
+        }
+        return config
+    },
+    (error) => {
+        return Promise.reject(error)
+    }
+)
+
+
+
+
 // global error handling
 
 axiosInstance.interceptors.response.use(
@@ -21,7 +38,7 @@ axiosInstance.interceptors.response.use(
                 console.log("resource not found");
             } else if (status == 500) {
                 console.log("server error");
-            }else if (error.request) {
+            } else if (error.request) {
                 return error.request
             } else {
                 console.log("error", error.message);
