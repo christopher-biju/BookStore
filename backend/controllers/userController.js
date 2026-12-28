@@ -75,7 +75,7 @@ exports.userEditController = async (req, res) => {
     console.log(req.params);
     const { id } = req.params
     const email = req.payload
-    const { username, password, bio, role } = req.body
+    const { username, password,picture, bio, role } = req.body
     const encryptedPassword = await bcrypt.hash(password, 10)
     const updatedpicture = req.file ? req.file.filename : picture
     const updateUser = await users.findByIdAndUpdate({ _id: id }, {

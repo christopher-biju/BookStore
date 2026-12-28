@@ -8,7 +8,7 @@ const storage = multer.diskStorage({
     }
 })
 
-const filefilter = (req, file, callback) => {
+const fileFilter = (req, file, callback) => {
     if (file.mimetype.startsWith("image/")) {
         callback(null, true)
     } else {
@@ -17,7 +17,7 @@ const filefilter = (req, file, callback) => {
 }
 
 const multerMiddleware = multer({
-    storage, filefilter
+    storage, fileFilter
 })
 
 module.exports = multerMiddleware
