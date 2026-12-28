@@ -4,8 +4,11 @@ import { FaPen } from 'react-icons/fa'
 import { FaX } from 'react-icons/fa6'
 import axiosInstance from '../../API/axiosInstance'
 import { ToastContainer, toast } from 'react-toastify';
+import { userUpdateAPI } from '../../services/allApi'
+import { useNavigate } from 'react-router-dom'
 
 function Edit() {
+    const navigate = useNavigate()
     const [OffCanvas, setOffCanvas] = useState(false)
     const [userDetails, setUserDetails] = useState({
         username: "", password: "", cpassword: "", picture: "", role: "", bio: "", id: ""
@@ -53,8 +56,27 @@ function Edit() {
 
     const handleUserUpdate = async () => {
         const { username, password, cpassword, bio, id, picture } = userDetails
-        if (!username || !password || !cpassword || !bio){
+        if (!username || !password || !cpassword || !bio) {
             toast.info("please fill the form")
+        } else if (!passwordMatch) {
+            const reqBody = new FormData()
+            for (let key in userDetails) {
+                if (key != 'picture') {
+                    reqBody.append(key, userDetails[key])
+                } else {
+                    preview ? reqBody.append("picture", picture) : reqBody.append("picture", exPicture)
+                }
+            }
+            //api call
+            const result = await userUpdateAPI(id,reqBody)
+            console.log(result);  
+            if(result.status==200){
+                toast.success("user profile updated successfully..please login!!")
+                setTimeout(() => {
+                    sessionStorage.clear()
+                    navigate('/login')                    
+                }, 1500);
+            }        
         }
     }
 
