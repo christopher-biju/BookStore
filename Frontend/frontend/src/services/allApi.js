@@ -20,3 +20,8 @@ export const userUpdateAPI = async (userId,userData) => {
     return await apiService("PUT", `/user/${userId}`, userData)
 }
 
+// add Book api : called when 
+export const addBookAPI = async (bookDetails) => {
+    return await apiService("POST", `/books`, bookDetails)
+}
+

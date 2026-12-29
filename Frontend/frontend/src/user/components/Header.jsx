@@ -17,7 +17,7 @@ function Header() {
             setDp(user?.picture)
             console.log(dpimg);
             setToken(userToken)
-            SetUserId(user._id)
+            SetUserId(user?._id)
         }
     }, [token])
     // console.log(token);
