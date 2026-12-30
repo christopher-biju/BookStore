@@ -1,10 +1,22 @@
-import React from 'react'
+import React, { useEffect, useState } from 'react'
 import Header from '../components/Header'
 import Footer from '../../components/Footer'
 import { FaSearch } from 'react-icons/fa'
 import { Link } from 'react-router-dom'
+import { getHomePageBookAPI } from '../../services/allApi'
 
 function Home() {
+    const [homeBooks, setHomeBooks] = useState([])
+    console.log(homeBooks);
+    useEffect(() => {
+        getHomePageBook()
+    }, [])
+    const getHomePageBook = async () => {
+        const result = await getHomePageBookAPI()
+        if (result.status == 200) {
+            setHomeBooks(result.data)
+        }
+    }
     return (
         <>
             <Header />
@@ -24,14 +36,31 @@ function Home() {
                 <h1 className='text-4xl font-bold'>New Arrivals</h1>
                 <h1 className='text-3xl my-2'>Explore Our Latest Collections </h1>
                 <div className="md:grid grid-cols-4 w-full my-10">
-                    <div className='shadow rounded p-3 m-4 md:my-0'>
+                    {
+                        homeBooks.length>0?
+                        homeBooks.map((item, index) => (
+                            <div className='shadow rounded p-3 m-4 md:my-0'>
+                                <img height={'300px'} width={'100%'} src={item?.imageURL} alt="" />
+                                <div className='flex flex-col justify-center items-center mt-4'>
+                                    <h2 className='text-blue-700 font-bold text-xl'>{item?.author}</h2>
+                                    <h3 className='text-lg font-bold'>{item?.title}</h3>
+                                    <p className='text-red-500 font-bold'>${item?.price}</p>
+                                </div>
+                            </div>
+                        ))
+                        :
+                        <p className='font-bold text-center my-3'>Loading...</p>
+                    }
+
+                    {/* <div className='shadow rounded p-3 m-4 md:my-0'>
                         <img height={'300px'} width={'100%'} src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcTVUGorE63c_rUTcCSajpln8sNTLGy4lqAmrGHnblrP-WfxoN-5gV4XDT6n&s=10" alt="" />
                         <div className='flex flex-col justify-center items-center mt-4'>
                             <h2 className='text-blue-700 font-bold text-xl'>Author</h2>
                             <h3 className='text-lg font-bold'>Title</h3>
                             <p className='text-red-500 font-bold'>Price : $</p>
                         </div>
-                    </div>
+                    </div> */}
+
                 </div>
                 <div className='my-10'>
                     <Link to={'/Books'} className='bg-black text-white p-3 rounded'>Explore More..</Link>

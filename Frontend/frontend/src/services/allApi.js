@@ -25,3 +25,13 @@ export const addBookAPI = async (bookDetails) => {
     return await apiService("POST", `/books`, bookDetails)
 }
 
+// get home Book api : called by home component when page loads
+export const getHomePageBookAPI = async () => {
+    return await apiService("GET", `/home-books`, {})
+}
+
+// get all books called when books page load
+export const getAllBooksAPI = async()=>{
+  return await apiService("GET",`/all-books`,{})
+}
+
