@@ -23,3 +23,22 @@ exports.addBookController = async (req, res) => {
         res.status(201).json(newBook)
     }
 }
+
+// get latest books
+exports.getHomePageBookController = async (req,res) => {
+    console.log("inside getHomePageBookController");
+    const homeBooks = await books.find().sort({_id:-1}).limit(4)
+    res.status(200).json(homeBooks)
+}
+
+// get all books exclusing logined user 
+
+exports.getBooksPageController = async (req,res) => {
+    console.log("inside getBooksPageController");
+    const loginedUserMail = req.payload
+    const allBooks = await books.find({sellerMail:{$ne:loginedUserMail}})
+    res.status(200).json(allBooks)    
+}
+
+
+
