@@ -36,7 +36,3 @@ export const getAllBooksAPI = async()=>{
 }
 
 
-// get all books called when books page load
-// export const getAllBooksAPI = async()=>{
-//   return await apiService("GET",`/all-books`,{})
-// }

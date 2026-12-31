@@ -3,18 +3,28 @@ import Header from '../components/Header'
 import Footer from '../../components/Footer'
 import { FaBars } from 'react-icons/fa'
 import { Link } from 'react-router-dom'
+import { getAllBooksAPI } from '../../services/allApi'
 
 function Books() {
   const [toggleFilter, setToggleFilter] = useState(false)
   const [token, setToken] = useState("")
   console.log(token);
+  const [allBooks, setAllBooks] = useState([])
 
   useEffect(() => {
     if (sessionStorage.getItem("token")) {
       const userToken = sessionStorage.getItem("token")
       setToken(userToken)
+      getBooks()
     }
   }, [])
+
+  const getBooks = async () => {
+    const result = await getAllBooksAPI()
+    console.log(result);
+    setAllBooks(result.data)
+  }
+
   return (
     <>
 
@@ -54,21 +64,33 @@ function Books() {
               <div className='col-span-3'>
                 <div className='md:grid grid-cols-4 gap-x-15'>
                   {/* duplicate book cards */}
-                  <div className='shadow-xl  border border-gray-200 rounded p-2 m-4 w-45'>
-                    <img className='w-80 h-50' src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQD7KIA91kjhS5h3N-Kz9zcw6nYgqYJ2-TiEahahwsQlw&s=10" alt="Book" />
-                    <div className='flex flex-col justify-center items-center mt-4'>
-                      <h2 className='font-bold text-xl text-blue-700'>Author</h2>
-                      <h3 className='text-lg font-semibold my-2'>Title</h3>
-                      <Link to={'/books/:id'} className='bg-blue-800 text-white p-2 rounded font-semibold'>View Book</Link>
-                    </div>
-                  </div>
+
+
+                  {
+                    allBooks.length > 0 ?
+                      allBooks.map(book => (
+                        <div key={book._id} className='shadow-xl  border border-gray-200 rounded p-2 m-4 w-45'>
+                          <img className='w-80 h-50' src={book?.imageURL} alt="Book" />
+                          <div className='flex flex-col justify-center items-center mt-4'>
+                            <h2 className='font-bold text-xl text-blue-700'>{book?.author}</h2>
+                            <h3 className='text-lg font-semibold my-2'>{book?.title}</h3>
+                            <Link to={`/books/${book?._id}`} className='bg-blue-800 text-white p-2 rounded font-semibold'>View Book</Link>
+                          </div>
+                        </div>
+                      ))
+                      :
+                      <div className='text-center my-5 font-bold'>Book's Not Found</div>
+                  }
+
+
+
                 </div>
               </div>
             </div >
           </>
           :
           <div className='w-full h-screen flex justify-center items-center flex-col'>
-            <img style={{height:'120px'}} src="https://media2.giphy.com/media/v1.Y2lkPTc5MGI3NjExbGlucHg4ZGFmNmZzaXM5ODJyNDFtMzY1b2djbTJxaTFpNHluamJkMCZlcD12MV9naWZzX3NlYXJjaCZjdD1n/BblLzHb0AfGUuU5hvp/giphy.webp" alt="lock image" />
+            <img style={{ height: '120px' }} src="https://media2.giphy.com/media/v1.Y2lkPTc5MGI3NjExbGlucHg4ZGFmNmZzaXM5ODJyNDFtMzY1b2djbTJxaTFpNHluamJkMCZlcD12MV9naWZzX3NlYXJjaCZjdD1n/BblLzHb0AfGUuU5hvp/giphy.webp" alt="lock image" />
             <p className='text-lg font-semibold my-15'>Please <Link to={'/login'} className='text-blue-400'>Login</Link> to Explore More...</p>
           </div>
       }
