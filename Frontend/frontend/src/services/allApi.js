@@ -16,7 +16,7 @@ export const googleLoginAPI = async (userData) => {
 }
 
 // user edit  api : called when edit component when update button is clicked
-export const userUpdateAPI = async (userId,userData) => {
+export const userUpdateAPI = async (userId, userData) => {
     return await apiService("PUT", `/user/${userId}`, userData)
 }
 
@@ -31,8 +31,11 @@ export const getHomePageBookAPI = async () => {
 }
 
 // get all books called when books page load
-export const getAllBooksAPI = async()=>{
-  return await apiService("GET",`/all-books`,{})
+export const getAllBooksAPI = async () => {
+    return await apiService("GET", `/all-books`, {})
 }
 
-
+// get all user uploaded books called by upload book compoments
+export const getAllUserBooksAPI = async () => {
+    return await apiService("GET", `/user-books`, {})
+}

@@ -7,10 +7,11 @@ import { getAllBooksAPI } from '../../services/allApi'
 
 function Books() {
   const [toggleFilter, setToggleFilter] = useState(false)
+  const [dummybooks,setDummybooks] = useState([])
   const [token, setToken] = useState("")
   console.log(token);
   const [allBooks, setAllBooks] = useState([])
-
+  const [categoryList, setCategoryList] = useState([])
   useEffect(() => {
     if (sessionStorage.getItem("token")) {
       const userToken = sessionStorage.getItem("token")
@@ -18,16 +19,27 @@ function Books() {
       getBooks()
     }
   }, [])
-
   const getBooks = async () => {
     const result = await getAllBooksAPI()
-    console.log(result);
+    // console.log(result);
     setAllBooks(result.data)
+    setDummybooks(result.data)
+    const tempCategory = result.data.map(item => item.category)
+    console.log(tempCategory);
+    setCategoryList([... new Set(tempCategory)])
+    console.log(categoryList);
+  }
+
+  const filterBooks = (category) => {
+    if(category != 'all'){
+      setAllBooks(dummybooks?.filter(book=>book.category==category))
+    }else{
+      getBooks()
+    }
   }
 
   return (
     <>
-
       <Header />
       {
         token ?
@@ -50,22 +62,28 @@ function Books() {
                 {/* filter category */}
                 <div className={toggleFilter ? 'block' : 'hidden md:block'} >
                   <div className='mt-3'>
-                    <input type="radio" name='filtering' id='no-filter' />
+                    <input onClick={()=>filterBooks('all')} type="radio" name='filtering' id='no-filter' />
                     <label htmlFor="no-filter" className='ms-2'>All</label>
                   </div>
                   {/* duplicate filter category */}
-                  <div className='mt-3'>
-                    <input type="radio" name='filtering' id='no-filter' />
-                    <label htmlFor="no-filter" className='ms-2'>Category</label>
-                  </div>
+
+                  {
+                    categoryList?.map(cate => (
+                      <div className='mt-3'>
+                        <input onClick={()=>filterBooks(cate)} type="radio" name='filtering' id='no-filter' />
+                        <label htmlFor="no-filter" className='ms-2'>{cate}</label>
+                      </div>
+                    ))
+                  }
+
+
+
                 </div>
               </div>
               {/* book cards */}
               <div className='col-span-3'>
                 <div className='md:grid grid-cols-4 gap-x-15'>
                   {/* duplicate book cards */}
-
-
                   {
                     allBooks.length > 0 ?
                       allBooks.map(book => (
@@ -81,9 +99,6 @@ function Books() {
                       :
                       <div className='text-center my-5 font-bold'>Book's Not Found</div>
                   }
-
-
-
                 </div>
               </div>
             </div >
