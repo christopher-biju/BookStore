@@ -32,7 +32,6 @@ exports.getHomePageBookController = async (req,res) => {
 }
 
 // get all books exclusing logined user 
-
 exports.getBooksPageController = async (req,res) => {
     console.log("inside getBooksPageController");
     const loginedUserMail = req.payload
@@ -40,5 +39,12 @@ exports.getBooksPageController = async (req,res) => {
     res.status(200).json(allBooks)    
 }
 
+// get all user uploaded books  
+exports.getUserUploadBookController = async (req,res) => {
+    console.log("inside getUserUploadBookController");
+    const loginedUserMail = req.payload
+    const userUploadBooks = await books.find({sellerMail:loginedUserMail})
+    res.status(200).json(userUploadBooks)    
+}
 
 
